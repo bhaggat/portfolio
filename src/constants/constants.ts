@@ -272,6 +272,29 @@ export const personalProjects = [
     },
   },
   {
+    title: "LoopTube",
+    description:
+      "A Chrome extension to loop & repeat any YouTube video or A-B section, with per-video localStorage memory, repeat counter, timeline markers, and keyboard shortcuts.",
+    highlights: [
+      "In-Player UI: Seamlessly injected loop button into YouTube's native controls, only visible when controls are shown.",
+      "A-B Section Repeat: Dual-handle timeline scrubber with draggable markers drawn directly on YouTube's progress bar.",
+      "Smart Memory: Saves up to 5 loops per video in localStorage, auto-restored on revisit with zero config.",
+    ],
+    technologies: [
+      "React.js",
+      "TypeScript",
+      "Chrome Extension",
+      "Manifest V3",
+      "Playwright",
+    ],
+    thumbnail: "looptube.png",
+    showFullImage: true,
+    links: {
+      webLink: "https://looptube.bhaggat.in",
+      githubLink: "https://github.com/bhaggat/looptube-extension",
+    },
+  },
+  {
     title: "Rewriter AI",
     description:
       "Inline AI text assistant to rewrite, refine, or summarize text on any webpage using your own API keys.",
