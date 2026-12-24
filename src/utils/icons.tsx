@@ -50,6 +50,9 @@ import {
   SiI18Next,
   SiNpm,
   SiCakephp,
+  SiExpo,
+  SiKotlin,
+  SiAndroid,
 } from "react-icons/si";
 import { FiGlobe } from "react-icons/fi";
 import { VscVscode } from "react-icons/vsc";
@@ -61,6 +64,12 @@ export const getTechIcon = (techName: string) => {
   // Frontend
   if (normalized.includes("react native"))
     return { icon: FaReact, color: "#61DAFB" };
+  if (normalized.includes("expo"))
+    return { icon: SiExpo, color: "#ffffff" };
+  if (normalized.includes("kotlin"))
+    return { icon: SiKotlin, color: "#7F52FF" };
+  if (normalized.includes("android"))
+    return { icon: SiAndroid, color: "#3DDC84" };
   if (normalized.includes("react")) return { icon: FaReact, color: "#61DAFB" };
   if (normalized.includes("angular"))
     return { icon: FaAngular, color: "#DD0031" };

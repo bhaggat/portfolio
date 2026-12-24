@@ -194,6 +194,34 @@ export const skills = {
 
 export const personalProjects = [
   {
+    title: "No Buzz",
+    description:
+      "A calm focus companion and mindful 30-second app pause shield with daily Rule of 3, ambient soundscapes, and a quiet notification digest.",
+    highlights: [
+      "30-Second App Pause Shield: Intercepts distracting apps via Android AccessibilityService with your active intention and scheduled Morning Shield.",
+      "Calm Focus & Rule of 3: Combines 6 focus modes, ambient soundscapes (Brown/Pink/White/Rain), 4-4-6 breathing, and Mind Parking.",
+      "Quiet Digest & Local-First Sync: Groups muted notifications into a post-session digest with SQLite storage and optional Firebase sync.",
+    ],
+    technologies: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "SQLite",
+      "Firebase",
+      "Firestore",
+      "Kotlin",
+      "Android",
+    ],
+    thumbnail: "no-buzz.png",
+    showFullImage: true,
+    backgroundColor: "#141927",
+    links: {
+      webLink: "https://nobuzz.bhaggat.in",
+      playStoreLink:
+        "https://play.google.com/store/apps/details?id=nobuzz.bhaggat.in",
+    },
+  },
+  {
     title: "Split Easy",
     description:
       "A sleek expense-sharing web & Android app to easily track shared expenses, split bills, and settle balances with friends & family.",
