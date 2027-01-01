@@ -1,26 +1,48 @@
 :root {
-  /* Premium Dark Mode Palette */
-  --bg-dark: #0a0a0a;
-  --bg-card: #151515;
-  --bg-card-hover: #1e1e1e;
+  /* Modern Obsidian AI-Engineering Palette */
+  --bg-dark: #06070a;
+  --bg-elevated: #0b0e14;
+  --bg-card: #0e121b;
+  --bg-card-hover: #141a27;
 
-  --primary: #8b5cf6; /* Violet */
-  --primary-glow: rgba(139, 92, 246, 0.5);
-  --secondary: #06b6d4; /* Cyan */
-  --secondary-glow: rgba(6, 182, 212, 0.5);
+  --surface-1: rgba(14, 18, 27, 0.72);
+  --surface-2: rgba(20, 26, 39, 0.88);
+  --surface-pill: rgba(255, 255, 255, 0.04);
 
-  --text-primary: #f3f4f6;
-  --text-secondary: #9ca3af;
-  --text-accent: #d8b4fe;
+  --primary: #8b7dff;
+  --primary-strong: #7c3aed;
+  --primary-glow: rgba(139, 125, 255, 0.35);
+  --secondary: #22d3ee;
+  --secondary-glow: rgba(34, 211, 238, 0.3);
+  --emerald: #10b981;
+  --emerald-glow: rgba(16, 185, 129, 0.25);
 
-  --border: #27272a;
+  --text-primary: #f4f6fb;
+  --text-secondary: #9aa4b8;
+  --text-muted: #6b768c;
+  --text-accent: #c4bfff;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-accent: rgba(139, 125, 255, 0.42);
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Spacing */
-  --spacing-xs: 0.5rem; /* 8px */
-  --spacing-sm: 1rem; /* 16px */
-  --spacing-md: 2rem; /* 32px */
-  --spacing-lg: 4rem; /* 64px */
-  --spacing-xl: 8rem; /* 128px */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6.5rem;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
 
   /* Container Width */
   --max-width: 1200px;
@@ -28,36 +50,64 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg-dark);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 body {
-  font-family:
-    "Inter",
-    system-ui,
-    -apple-system,
-    sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--bg-dark);
   color: var(--text-primary);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
   overflow-x: hidden;
+  selection-background-color: rgba(139, 125, 255, 0.35);
+}
+
+::selection {
+  background: rgba(139, 125, 255, 0.32);
+  color: #ffffff;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
 }
 
 a:hover {
   color: var(--primary);
+}
+
+button {
+  font-family: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
 }
 
 img {
@@ -69,50 +119,110 @@ ul {
   list-style: none;
 }
 
-/* Utilities */
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 125, 255, 0.45);
+}
+
+/* Layout Container */
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 var(--spacing-sm);
+  padding: 0 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
+}
+
+/* Shared Section Header System */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 3.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.section-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.24);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1rem;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.08);
+}
+
+.badge-sparkle-icon {
+  color: var(--secondary);
+  flex-shrink: 0;
 }
 
 .section-title {
-  font-size: 2.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 700;
   text-align: center;
-  margin-bottom: var(--spacing-lg);
-  background: linear-gradient(
-    to right,
-    var(--text-primary),
-    var(--text-secondary)
-  );
+  line-height: 1.15;
+  margin-bottom: 0.85rem;
+  background: linear-gradient(180deg, #ffffff 0%, #c8d0e0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  position: relative;
-  display: block;
-  width: max-content;
-  max-width: 100%;
-  margin-left: auto;
-  margin-right: auto;
+  letter-spacing: -0.03em;
 }
 
-.section-title::after {
-  content: "";
-  position: absolute;
-  bottom: -10px;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, var(--primary), var(--secondary));
-  border-radius: 2px;
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* Shared Glass Card Baseline */
+.glass-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 /* Animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -121,5 +231,26 @@ ul {
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.8s ease-out forwards;
+  opacity: 0;
+  animation: fadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-in {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

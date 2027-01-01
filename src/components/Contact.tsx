@@ -1,16 +1,15 @@
 import { useState } from "react";
 import { myDetails } from "../constants/constants";
+import { FaLinkedin, FaGithub } from "react-icons/fa";
 import {
-  MdEmail,
-  MdLocationOn,
-} from "react-icons/md";
-import {
-  FaLinkedin,
-  FaGithub,
-  FaCopy,
-  FaCheck,
-} from "react-icons/fa";
-import { FiSend, FiStar } from "react-icons/fi";
+  LuMail,
+  LuMapPin,
+  LuCopy,
+  LuCheck,
+  LuSend,
+  LuArrowUpRight,
+  LuSparkles,
+} from "react-icons/lu";
 import "./Contact.css";
 
 const Contact = () => {
@@ -27,30 +26,31 @@ const Contact = () => {
   return (
     <section id="contact" className="contact-section">
       <div className="container">
-        {/* Section Header */}
-        <div className="contact-header-wrapper">
+        <div className="section-header">
           <div className="section-badge-pill">
-            <FiStar className="badge-sparkle-icon" />
+            <LuSparkles className="badge-sparkle-icon" size={13} />
             <span>GET IN TOUCH</span>
           </div>
-          <h2 className="section-title">Let's Connect &amp; Collaborate</h2>
-          <p className="contact-subtitle">
-            Open for technical leadership, full-stack development, architecture consulting, or full-time roles. Get in touch directly via email or LinkedIn!
+          <h2 className="section-title">
+            Let&apos;s Build Something Fast &amp; Secure
+          </h2>
+          <p className="section-subtitle">
+            Open to senior/staff full-stack roles, AI-integrated product
+            engineering, technical leadership, and architecture consulting.
           </p>
         </div>
 
-        {/* Dedicated Contact Cards Grid */}
         <div className="contact-cards-grid">
           {/* Email Card */}
-          <div className="contact-card">
+          <div className="contact-card contact-card-email">
             <div className="contact-card-icon email-icon">
-              <MdEmail size={26} />
+              <LuMail size={24} />
             </div>
             <div className="contact-card-body">
               <span className="contact-card-label">Direct Email</span>
               <a
                 href={`mailto:${myDetails.email}`}
-                className="contact-card-value"
+                className="contact-card-value contact-email-value"
               >
                 {myDetails.email}
               </a>
@@ -60,32 +60,36 @@ const Contact = () => {
                 href={`mailto:${myDetails.email}?subject=Portfolio%20Inquiry%20-%20Dhruv%20Bhagat`}
                 className="contact-action-btn primary"
               >
-                <FiSend size={14} />
+                <LuSend size={14} />
                 <span>Send Email</span>
               </a>
               <button
                 type="button"
                 className="contact-action-btn icon-only"
                 onClick={() => handleCopy(myDetails.email, "email")}
-                title="Copy Email"
-                aria-label="Copy Email"
+                title={copiedField === "email" ? "Copied!" : "Copy Email"}
+                aria-label={
+                  copiedField === "email"
+                    ? "Email copied to clipboard"
+                    : "Copy Email"
+                }
               >
                 {copiedField === "email" ? (
-                  <FaCheck size={14} style={{ color: "#34d399" }} />
+                  <LuCheck size={15} style={{ color: "#10b981" }} />
                 ) : (
-                  <FaCopy size={14} />
+                  <LuCopy size={15} />
                 )}
               </button>
             </div>
           </div>
 
-          {/* LinkedIn Profile Card */}
+          {/* LinkedIn Card */}
           <div className="contact-card">
             <div className="contact-card-icon linkedin-icon">
-              <FaLinkedin size={26} />
+              <FaLinkedin size={24} />
             </div>
             <div className="contact-card-body">
-              <span className="contact-card-label">LinkedIn Profile</span>
+              <span className="contact-card-label">LinkedIn</span>
               <a
                 href={myDetails.linkedinLink}
                 target="_blank"
@@ -100,34 +104,40 @@ const Contact = () => {
                 href={myDetails.linkedinLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="contact-action-btn primary linkedin-btn"
+                className="contact-action-btn linkedin-btn"
               >
-                <FiSend size={14} />
                 <span>Connect</span>
+                <LuArrowUpRight size={15} />
               </a>
               <button
                 type="button"
                 className="contact-action-btn icon-only"
                 onClick={() => handleCopy(myDetails.linkedinLink, "linkedin")}
-                title="Copy LinkedIn URL"
-                aria-label="Copy LinkedIn URL"
+                title={
+                  copiedField === "linkedin" ? "Copied!" : "Copy LinkedIn URL"
+                }
+                aria-label={
+                  copiedField === "linkedin"
+                    ? "LinkedIn URL copied to clipboard"
+                    : "Copy LinkedIn URL"
+                }
               >
                 {copiedField === "linkedin" ? (
-                  <FaCheck size={14} style={{ color: "#34d399" }} />
+                  <LuCheck size={15} style={{ color: "#10b981" }} />
                 ) : (
-                  <FaCopy size={14} />
+                  <LuCopy size={15} />
                 )}
               </button>
             </div>
           </div>
 
-          {/* GitHub Profile Card */}
+          {/* GitHub Card */}
           <div className="contact-card">
             <div className="contact-card-icon github-icon">
-              <FaGithub size={26} />
+              <FaGithub size={24} />
             </div>
             <div className="contact-card-body">
-              <span className="contact-card-label">GitHub Profile</span>
+              <span className="contact-card-label">GitHub</span>
               <a
                 href={myDetails.gitLink}
                 target="_blank"
@@ -142,31 +152,35 @@ const Contact = () => {
                 href={myDetails.gitLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="contact-action-btn primary github-btn"
+                className="contact-action-btn github-btn"
               >
-                <FiSend size={14} />
                 <span>View Profile</span>
+                <LuArrowUpRight size={15} />
               </a>
               <button
                 type="button"
                 className="contact-action-btn icon-only"
                 onClick={() => handleCopy(myDetails.gitLink, "github")}
-                title="Copy GitHub URL"
-                aria-label="Copy GitHub URL"
+                title={copiedField === "github" ? "Copied!" : "Copy GitHub URL"}
+                aria-label={
+                  copiedField === "github"
+                    ? "GitHub URL copied to clipboard"
+                    : "Copy GitHub URL"
+                }
               >
                 {copiedField === "github" ? (
-                  <FaCheck size={14} style={{ color: "#34d399" }} />
+                  <LuCheck size={15} style={{ color: "#10b981" }} />
                 ) : (
-                  <FaCopy size={14} />
+                  <LuCopy size={15} />
                 )}
               </button>
             </div>
           </div>
 
-          {/* Location & Availability Card */}
+          {/* Location & Status Card */}
           <div className="contact-card">
             <div className="contact-card-icon location-icon">
-              <MdLocationOn size={26} />
+              <LuMapPin size={24} />
             </div>
             <div className="contact-card-body">
               <span className="contact-card-label">Location &amp; Status</span>
@@ -176,10 +190,14 @@ const Contact = () => {
             </div>
             <div className="contact-card-status">
               <span className="status-dot" />
-              <span>Available for Remote &amp; Worldwide Roles</span>
+              <span>Remote &amp; Worldwide Roles</span>
             </div>
           </div>
         </div>
+
+        <span className="sr-only" aria-live="polite">
+          {copiedField ? `${copiedField} copied to clipboard` : ""}
+        </span>
       </div>
     </section>
   );

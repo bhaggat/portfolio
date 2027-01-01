@@ -1,90 +1,102 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Points, PointMaterial, Float } from "@react-three/drei";
+import { Points, PointMaterial } from "@react-three/drei";
 // @ts-expect-error maath types are missing
 import * as random from "maath/random/dist/maath-random.esm";
 
-const Stars = (props: any) => {
-  const ref = useRef<any>(null);
-  const [sphere] = useState(() =>
-    random.inSphere(new Float32Array(5000), { radius: 1.5 }),
-  );
-
-  useFrame((_state, delta) => {
-    if (ref.current) {
-      ref.current.rotation.x -= delta / 10;
-      ref.current.rotation.y -= delta / 15;
-    }
-  });
-
-  return (
-    <group rotation={[0, 0, Math.PI / 4]}>
-      <Points
-        ref={ref}
-        positions={sphere}
-        stride={3}
-        frustumCulled={false}
-        {...props}
-      >
-        <PointMaterial
-          transparent
-          color="#8b5cf6"
-          size={0.002}
-          sizeAttenuation={true}
-          depthWrite={false}
-        />
-      </Points>
-    </group>
-  );
+const subscribeReducedMotion = (cb: () => void) => {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
 };
 
-const InteractiveShape = () => {
-  const meshRef = useRef<any>(null);
+const getReducedMotionSnapshot = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  useFrame((state) => {
-    if (!meshRef.current) return;
+const ParticleLayer = ({
+  count,
+  radius,
+  color,
+  size,
+  speed,
+}: {
+  count: number;
+  radius: number;
+  color: string;
+  size: number;
+  speed: number;
+}) => {
+  const ref = useRef<any>(null);
+  const [positions] = useState(() =>
+    random.inSphere(new Float32Array(count * 3), { radius }),
+  );
 
-    const t = state.clock.getElapsedTime();
-    const scrollY = window.scrollY;
-
-    // Rotation based on time and scroll
-    meshRef.current.rotation.x = t * 0.2 + scrollY * 0.0005;
-    meshRef.current.rotation.y = t * 0.3 + scrollY * 0.0005;
-
-    // Subtle floating movement separate from scroll
-    meshRef.current.position.y = Math.sin(t / 1.5) * 0.2;
+  useFrame((state, delta) => {
+    if (!ref.current) return;
+    ref.current.rotation.x -= delta * speed * 0.6;
+    ref.current.rotation.y -= delta * speed;
+    const targetX = state.pointer.y * 0.04;
+    const targetY = state.pointer.x * 0.04;
+    ref.current.position.x += (targetY - ref.current.position.x) * 0.02;
+    ref.current.position.y += (targetX - ref.current.position.y) * 0.02;
   });
 
   return (
-    <group position={[1.5, 0, 0]}>
-      <Float speed={1.5} rotationIntensity={1} floatIntensity={1}>
-        <mesh ref={meshRef} scale={[0.5, 0.5, 0.5]}>
-          <icosahedronGeometry args={[1, 0]} />
-          <meshNormalMaterial wireframe opacity={0.3} transparent />
-        </mesh>
-      </Float>
-    </group>
+    <Points ref={ref} positions={positions} stride={3} frustumCulled={false}>
+      <PointMaterial
+        transparent
+        color={color}
+        size={size}
+        sizeAttenuation={true}
+        depthWrite={false}
+        opacity={0.45}
+      />
+    </Points>
   );
 };
 
 const Background3D = () => {
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => true,
+  );
+
+  if (prefersReducedMotion) return null;
+
   return (
     <div
+      aria-hidden="true"
       style={{
         position: "fixed",
-        top: 0,
-        left: 0,
-        width: "100vw",
-        height: "100vh",
+        inset: 0,
         zIndex: -1,
-        opacity: 0.8,
+        opacity: 0.55,
         pointerEvents: "none",
       }}
     >
-      <Canvas camera={{ position: [0, 0, 1] }}>
-        <Stars />
-        <InteractiveShape />
+      <Canvas
+        dpr={[1, 1.5]}
+        camera={{ position: [0, 0, 1.4], fov: 55 }}
+        gl={{ antialias: false, powerPreference: "low-power" }}
+      >
+        <group rotation={[0, 0, Math.PI / 5]}>
+          <ParticleLayer
+            count={650}
+            radius={1.8}
+            color="#8b7dff"
+            size={0.0045}
+            speed={0.035}
+          />
+          <ParticleLayer
+            count={320}
+            radius={1.5}
+            color="#22d3ee"
+            size={0.004}
+            speed={-0.025}
+          />
+        </group>
       </Canvas>
     </div>
   );

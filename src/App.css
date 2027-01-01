@@ -1,6 +1,41 @@
-/* App specific styles if needed, otherwise use index.css variables */
+/* App shell with refined architectural grid & ambient aurora lighting */
 .app-container {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Subtle engineering dot/grid overlay across the page */
+.app-container::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* Soft ambient aurora lighting at top */
+.app-container::after {
+  content: "";
+  position: fixed;
+  top: -220px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1200px;
+  height: 620px;
+  background:
+    radial-gradient(ellipse at 32% 40%, rgba(124, 58, 237, 0.16) 0%, transparent 55%),
+    radial-gradient(ellipse at 68% 35%, rgba(34, 211, 238, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 70%, rgba(16, 185, 129, 0.05) 0%, transparent 60%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: -2;
 }

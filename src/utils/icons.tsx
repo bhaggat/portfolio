@@ -36,6 +36,7 @@ import {
   SiStripe,
   SiRazorpay,
   SiJest,
+  SiVitest,
   SiStorybook,
   SiMui,
   SiAntdesign,
@@ -53,10 +54,15 @@ import {
   SiExpo,
   SiKotlin,
   SiAndroid,
+  SiOpenai,
+  SiGooglegemini,
+  SiAnthropic,
+  SiPython,
+  SiAstro,
 } from "react-icons/si";
-import { FiGlobe } from "react-icons/fi";
+import { FiGlobe, FiShield, FiZap, FiCpu, FiEye, FiKey, FiDatabase, FiLock, FiCheckSquare } from "react-icons/fi";
 import { VscVscode } from "react-icons/vsc";
-import { MdWeb, MdEmail, MdPayment, MdStorage, MdCloud } from "react-icons/md";
+import { MdWeb, MdEmail, MdPayment, MdStorage, MdCloud, MdAudiotrack } from "react-icons/md";
 
 export const getTechIcon = (techName: string) => {
   const normalized = techName.toLowerCase();
@@ -73,6 +79,8 @@ export const getTechIcon = (techName: string) => {
   if (normalized.includes("react")) return { icon: FaReact, color: "#61DAFB" };
   if (normalized.includes("angular"))
     return { icon: FaAngular, color: "#DD0031" };
+  if (normalized.includes("astro"))
+    return { icon: SiAstro, color: "#FF5D01" };
   if (normalized.includes("html")) return { icon: FaHtml5, color: "#E34F26" };
   if (normalized.includes("css")) return { icon: FaCss3Alt, color: "#1572B6" };
   if (normalized.includes("javascript"))
@@ -87,14 +95,44 @@ export const getTechIcon = (techName: string) => {
   if (normalized.includes("axe"))
     return { icon: FaUniversalAccess, color: "#E86C19" };
 
+  // AI & LLMs
+  if (normalized.includes("openai"))
+    return { icon: SiOpenai, color: "#10A37F" };
+  if (normalized.includes("gemini"))
+    return { icon: SiGooglegemini, color: "#60A5FA" };
+  if (normalized.includes("claude") || normalized.includes("anthropic"))
+    return { icon: SiAnthropic, color: "#D97757" };
+  if (normalized.includes("python"))
+    return { icon: SiPython, color: "#3776AB" };
+  if (normalized.includes("bedrock"))
+    return { icon: FaAws, color: "#FF9900" };
+  if (normalized.includes("rekognition"))
+    return { icon: FiEye, color: "#22D3EE" };
+  if (normalized.includes("ai-assisted") || normalized.includes("llm"))
+    return { icon: FiCpu, color: "#A78BFA" };
+
+  // Security & Privacy
+  if (normalized.includes("byok") || normalized.includes("encrypt"))
+    return { icon: FiLock, color: "#10B981" };
+  if (normalized.includes("local-first") || normalized.includes("privacy"))
+    return { icon: FiDatabase, color: "#34D399" };
+  if (normalized.includes("2fa") || normalized.includes("sso"))
+    return { icon: FiKey, color: "#22D3EE" };
+  if (normalized.includes("cognito"))
+    return { icon: MdCloud, color: "#FF9900" };
+  if (normalized.includes("soc-ii"))
+    return { icon: FiShield, color: "#10B981" };
+
   // Backend
   if (normalized.includes("node")) return { icon: FaNodeJs, color: "#339933" };
   if (normalized.includes("next"))
-    return { icon: SiNextdotjs, color: "#ffffff" };
+    return { icon: SiNextdotjs, color: "#cbd5e1" };
   if (normalized.includes("express"))
-    return { icon: SiExpress, color: "#ffffff" };
+    return { icon: SiExpress, color: "#cbd5e1" };
+  if (normalized.includes("microservice"))
+    return { icon: FiZap, color: "#22D3EE" };
   if (normalized.includes("joi"))
-    return { icon: FaCheckCircle, color: "#f3f4f6" };
+    return { icon: FiCheckSquare, color: "#10B981" };
   if (normalized.includes("puppeteer"))
     return { icon: SiPuppeteer, color: "#40B5A4" };
 
@@ -105,9 +143,11 @@ export const getTechIcon = (techName: string) => {
   if (normalized.includes("influx"))
     return { icon: SiInfluxdb, color: "#22ADF6" };
   if (normalized.includes("sqlite") || normalized.includes("sql lite"))
-    return { icon: SiSqlite, color: "#003B57" };
+    return { icon: SiSqlite, color: "#38BDF8" };
+  if (normalized.includes("indexeddb"))
+    return { icon: MdStorage, color: "#38BDF8" };
   if (normalized.includes("postgres"))
-    return { icon: SiPostgresql, color: "#336791" };
+    return { icon: SiPostgresql, color: "#60A5FA" };
   if (normalized.includes("mysql")) return { icon: SiMysql, color: "#4479A1" };
 
   // Firebase / Cloud
@@ -127,6 +167,7 @@ export const getTechIcon = (techName: string) => {
 
   if (
     normalized.includes("aws") ||
+    normalized.includes("amazon") ||
     normalized.includes("ec2") ||
     normalized.includes("s3") ||
     normalized.includes("cloudfront")
@@ -147,23 +188,25 @@ export const getTechIcon = (techName: string) => {
     return { icon: FaReact, color: "#61DAFB" };
   if (normalized.includes("dva")) return { icon: FaReact, color: "#61DAFB" };
 
-  // Inegrations / Realtime
+  // Integrations / Realtime
   if (normalized.includes("socket"))
     return { icon: SiSocketdotio, color: "#ffffff" };
   if (normalized.includes("pusher"))
-    return { icon: SiPusher, color: "#300D4F" };
+    return { icon: SiPusher, color: "#A78BFA" };
   if (normalized.includes("shopify"))
     return { icon: SiShopify, color: "#7AB55C" };
   if (normalized.includes("clickup"))
     return { icon: SiClickup, color: "#7B68EE" };
   if (normalized.includes("agora")) return { icon: FaVideo, color: "#099DFD" };
-  if (normalized.includes("rest api")) return { icon: MdWeb, color: "#ffffff" };
+  if (normalized.includes("rest api")) return { icon: MdWeb, color: "#38BDF8" };
+  if (normalized.includes("web audio"))
+    return { icon: MdAudiotrack, color: "#22D3EE" };
 
   // Payments
   if (normalized.includes("stripe"))
     return { icon: SiStripe, color: "#635BFF" };
   if (normalized.includes("razorpay"))
-    return { icon: SiRazorpay, color: "#0C2F54" };
+    return { icon: SiRazorpay, color: "#38BDF8" };
   if (normalized.includes("google in-app"))
     return { icon: FaGooglePlay, color: "#3DDC84" };
   if (normalized.includes("apple in-app"))
@@ -174,6 +217,10 @@ export const getTechIcon = (techName: string) => {
     return { icon: MdPayment, color: "#4caf50" };
 
   // Testing & UI
+  if (normalized.includes("playwright"))
+    return { icon: FiShield, color: "#2EAD33" };
+  if (normalized.includes("vitest"))
+    return { icon: SiVitest, color: "#729B1B" };
   if (normalized.includes("jest")) return { icon: SiJest, color: "#C21325" };
   if (normalized.includes("storybook"))
     return { icon: SiStorybook, color: "#FF4785" };
@@ -184,10 +231,10 @@ export const getTechIcon = (techName: string) => {
 
   // Tools
   if (normalized.includes("eslint"))
-    return { icon: SiEslint, color: "#4B32C3" };
+    return { icon: SiEslint, color: "#8B5CF6" };
   if (normalized.includes("prettier"))
     return { icon: SiPrettier, color: "#F7B93E" };
-  if (normalized.includes("chrome"))
+  if (normalized.includes("chrome") || normalized.includes("manifest"))
     return { icon: FaChrome, color: "#4285F4" };
   if (normalized.includes("npm")) return { icon: SiNpm, color: "#CB3837" };
   if (normalized.includes("cakephp"))

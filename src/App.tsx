@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import Approach from "./components/Approach";
 import TechStack from "./components/TechStack";
 import Skills from "./components/Skills";
 import Experience from "./components/Experience";
@@ -25,13 +26,16 @@ function App() {
     <div className="app-container">
       {isClient && <Background3D />}
       <Header />
-      <Hero />
-      <TechStack />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Education />
-      <Contact />
+      <main>
+        <Hero />
+        <Approach />
+        <TechStack />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Education />
+        <Contact />
+      </main>
       <Footer />
       {isClient && <ScrollToTop />}
     </div>
@@ -39,4 +43,3 @@ function App() {
 }
 
 export default App;
-

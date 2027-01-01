@@ -1,50 +1,43 @@
 import type { FC } from "react";
+import { LuCpu } from "react-icons/lu";
+import { coreTechStack } from "../constants/constants";
 import { getTechIcon } from "../utils/icons";
 import "./TechStack.css";
 
 const TechStack: FC = () => {
-  const techLogos = [
-    { name: "React", category: "Frontend" },
-    { name: "TypeScript", category: "Code Quality" },
-    { name: "Node.js", category: "Backend" },
-    { name: "AWS", category: "DevOps & Cloud" },
-    { name: "Docker", category: "DevOps & Cloud" },
-    { name: "MongoDB", category: "Database" },
-    { name: "Firebase", category: "Firebase" },
-    { name: "Git", category: "DevOps & Cloud" },
-    { name: "Redux", category: "State Management" },
-    {
-      name: "Socket.io",
-      category: "Real-Time & Integrations",
-    },
-    { name: "Stripe", category: "Payments" },
-    { name: "Jest", category: "Testing & UI" },
-  ];
-
   return (
     <section className="tech-stack-section">
       <div className="container">
-        <h2 className="tech-stack-title">Tech Stack</h2>
-        <p className="tech-stack-subtitle">Technologies I work with</p>
+        <div className="section-header">
+          <div className="section-badge-pill">
+            <LuCpu className="badge-sparkle-icon" size={13} />
+            <span>CORE STACK</span>
+          </div>
+          <h2 className="section-title">Built With Modern Tech</h2>
+          <p className="section-subtitle">
+            The core languages, AI APIs, cloud infrastructure, and testing tools
+            I rely on to ship fast and dependable applications.
+          </p>
+        </div>
 
         <div className="tech-grid">
-          {techLogos.map((tech, index) => {
+          {coreTechStack.map((tech) => {
             const { icon: Icon, color } = getTechIcon(tech.name);
             return (
               <div
                 key={tech.name}
                 className="tech-item"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                style={{ "--tech-color": color } as React.CSSProperties}
               >
                 <div
                   className="tech-icon"
                   style={{
-                    background: `linear-gradient(135deg, ${color}20, ${color}10)`,
+                    background: `${color}16`,
                     color: color,
-                    borderColor: `${color}40`,
+                    borderColor: `${color}38`,
                   }}
                 >
-                  {Icon && <Icon />}
+                  {Icon && <Icon size={22} />}
                 </div>
                 <div className="tech-info">
                   <h3 className="tech-name">{tech.name}</h3>

@@ -1,12 +1,31 @@
 import { myDetails } from "../constants/constants";
 import { getAssetUrl } from "../utils/assets";
-import { FaLinkedin, FaGithub, FaEnvelope, FaDownload } from "react-icons/fa";
+import { FaLinkedin, FaGithub } from "react-icons/fa";
+import { LuMail, LuDownload } from "react-icons/lu";
 import "./Footer.css";
 
 const Footer = () => {
   return (
     <footer className="footer">
       <div className="container footer-content">
+        <div className="footer-brand">
+          <a href="#home" className="footer-logo">
+            Dhruv<span>.</span>
+          </a>
+          <p className="footer-tagline">
+            AI-native engineering for fast, high-quality, secure applications.
+          </p>
+        </div>
+
+        <nav className="footer-nav" aria-label="Footer navigation">
+          <a href="#approach">Approach</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
         <div className="footer-socials">
           <a
             href={myDetails.linkedinLink}
@@ -16,7 +35,7 @@ const Footer = () => {
             aria-label="LinkedIn Profile"
             title="LinkedIn"
           >
-            <FaLinkedin size={20} />
+            <FaLinkedin size={18} />
           </a>
           <a
             href={myDetails.gitLink}
@@ -26,7 +45,7 @@ const Footer = () => {
             aria-label="GitHub Profile"
             title="GitHub"
           >
-            <FaGithub size={20} />
+            <FaGithub size={18} />
           </a>
           <a
             href={`mailto:${myDetails.email}`}
@@ -34,7 +53,7 @@ const Footer = () => {
             aria-label="Send Email"
             title="Email"
           >
-            <FaEnvelope size={18} />
+            <LuMail size={17} />
           </a>
           <a
             href={getAssetUrl(`assets/${myDetails.resume}`)}
@@ -45,16 +64,17 @@ const Footer = () => {
             aria-label="Download Resume"
             title="Download Resume"
           >
-            <FaDownload size={17} />
+            <LuDownload size={17} />
           </a>
         </div>
-        <div className="footer-text">
-          <p>
-            Designed & Built by{" "}
-            <span className="footer-author">{myDetails.name}</span>
-          </p>
-          <p>© {new Date().getFullYear()} All rights reserved.</p>
-        </div>
+      </div>
+
+      <div className="container footer-bottom">
+        <p>
+          Designed &amp; built by{" "}
+          <span className="footer-author">{myDetails.name}</span>
+        </p>
+        <p>© {new Date().getFullYear()} All rights reserved.</p>
       </div>
     </footer>
   );

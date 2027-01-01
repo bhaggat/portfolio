@@ -1,4 +1,4 @@
-# Dhruv Bhagat - Senior Full Stack Developer & Technical Lead
+# Dhruv Bhagat — AI-Native Senior Full Stack Developer & Technical Lead
 
 > Portfolio: https://www.bhaggat.in
 > GitHub: https://github.com/bhaggat
@@ -7,28 +7,37 @@
 > Location: Surat, Gujarat, India (Available for Remote Worldwide)
 
 ## Summary
-Senior Full Stack Developer and Technical Team Leader with over 8 years of experience in the IT industry, specializing in modern web and mobile applications. Extensive expertise in React.js, React Native, Node.js, TypeScript, AWS, and Firebase. Proven track record in architectural design, team leadership, cross-functional collaboration, and delivering scalable enterprise and consumer applications.
+AI-native Senior Full Stack Developer and Technical Team Leader with 8+ years of experience shipping fast-paced, high-quality, and secure web, mobile, and cloud applications. Combines AI-assisted engineering workflows and multi-model LLM integrations (OpenAI, Gemini, Claude) with strict TypeScript, automated testing (Vitest, Jest, Playwright), CI/CD automation, and security-first architecture (BYOK client-side encryption, local-first storage, AWS Cognito, 2FA/SSO, SOC-II ready systems).
+
+## Engineering Pillars
+- **AI-Accelerated Delivery**: Spec-driven development, AI-assisted coding & review loops, multi-model LLM integrations (OpenAI, Gemini, Claude, AWS Bedrock, Groq, Mistral, OpenRouter).
+- **High-Quality Engineering**: Strict TypeScript, Storybook component systems, Vitest/Jest/Playwright automated testing, CI/CD pipelines (GitHub Actions, GitLab CI/CD), WCAG 2.1 accessibility.
+- **Security & Privacy First**: Privacy-first & local-first architecture, encrypted BYOK API key handling, AWS Cognito, Firebase Auth, 2FA, SSO, Joi schema validation, SOC-II ready enterprise platforms.
+- **Full-Stack & Mobile Scale**: React.js, Next.js, React Native (Expo & TurboModules), Node.js microservices, AWS (EC2, S3, CloudFront, ECS, Rekognition, Cognito), PostgreSQL, MongoDB, Redis, real-time sockets.
 
 ## Technical Skills
-- **Frontend**: React.js, React Native, TypeScript, Flutter, Ionic 5, Angular, HTML5, CSS3, JavaScript (ES6+), Redux Toolkit, RTK Query, Context API
-- **Backend & APIs**: Node.js, Next.js, Express.js, REST APIs, Microservices, Serverless
-- **Databases & Cache**: MongoDB, SQLite, Redis, InfluxDB, PostgreSQL
-- **Cloud & DevOps**: AWS (EC2, S3, CloudFront, ECS, Rekognition, Cognito), Docker, GitHub Actions, GitLab CI/CD
-- **Real-Time & Integrations**: Socket.io, Pusher.js, Agora.io, Firebase (Auth, Firestore, Realtime Database, Cloud Messaging, Storage)
+- **AI & Developer Velocity**: AI-Assisted Workflows, AWS Bedrock, OpenAI API, Gemini API, Claude / Anthropic, Multi-Model Prompting, Python, AWS Rekognition
+- **Security & Privacy**: BYOK Client-Side Encryption, Local-First Storage, AWS Cognito, 2FA & SSO, Joi Validation, SOC-II Ready Systems
+- **Frontend & Mobile**: React.js, Next.js, Astro, React Native, Expo, Kotlin, TypeScript, Flutter, Ionic 5, Angular, HTML5, CSS3, JavaScript (ES6+)
+- **Backend & APIs**: Node.js, Express.js, REST APIs, Microservices, Serverless
+- **Databases & Cache**: PostgreSQL, MongoDB, SQLite, Redis, InfluxDB, IndexedDB
+- **Cloud & DevOps**: AWS (EC2, S3, CloudFront, ECS, Bedrock, Rekognition, Cognito), Docker, GitHub Actions, GitLab CI/CD
+- **Real-Time & Integrations**: Socket.io, Pusher.js, Agora.io, Firebase (Auth, Firestore, Realtime Database, Cloud Messaging, Storage, Crashlytics), Shopify API, ClickUp API
 - **Payments**: Stripe, Razorpay, Google In-App Purchases, Apple In-App Purchases
-- **Testing & Quality**: Jest, Storybook, Vitest, Playwright, ESLint, Prettier, WCAG 2.1 Accessibility
+- **Testing & Quality**: Vitest, Jest, Playwright, Storybook, ESLint, Prettier, Puppeteer, Axe Core, WCAG 2.1 Accessibility
 
 ## Featured Projects
 - **No Buzz**: Calm focus companion and mindful 30-second app pause shield for Android & iOS with daily Rule of 3, ambient soundscapes, quiet notification digest, and local-first SQLite + optional Firebase sync. Built with React Native, Expo, TypeScript, and Kotlin. Web: https://nobuzz.bhaggat.in | Android: https://play.google.com/store/apps/details?id=nobuzz.bhaggat.in
 - **Split Easy**: Expense-sharing web & Android application to track shared expenses, split bills, and settle balances. Built with React.js, TypeScript, and Firebase. Web: https://split-easy.bhaggat.in/home | Android: https://play.google.com/store/apps/details?id=io.bhagatdhruv.spliteasy
 - **Xpenso**: Offline-first personal finance mobile application with local SQLite storage for high performance and privacy. Built with React Native, Ionic, and SQLite. Web: https://xpenso.bhaggat.in | Android: https://play.google.com/store/apps/details?id=io.bhagatdhruv.xpenso2
 - **Kachuful Score Tracker**: Modern, responsive web & Android PWA for tracking scores in the Gujarati card game Kachuful with automated score calculations. Web: https://kachuful.bhaggat.in/home | Android: https://play.google.com/store/apps/details?id=io.bhagatdhruv.kachuful
-- **FocusMask**: Chrome extension with one-click focus sounds (brown/pink/white noise, nature) that auto-pause when another tab plays audio. Offline, private, synthesized with Web Audio. Web: https://focusmask.bhaggat.in | GitHub: https://github.com/bhaggat/focus-mask-extension | Chrome Web Store: https://chromewebstore.google.com/detail/focusmask-%E2%80%93-focus-sounds/fbbgelepmidgecbhggehgkldeommhpma?hl=en-GB&authuser=0
-- **Rewriter AI**: Inline AI browser assistant to rewrite, refine, or summarize text on any webpage using personal API keys. Web: https://rewriter.bhaggat.in/ | GitHub: https://github.com/bhaggat/rewriter-ai | Chrome Web Store: https://chromewebstore.google.com/detail/rewriter-ai/dfeikdphcfjnkdeolkcnblpdokkcddlm?authuser=0&hl=en-GB
+- **FocusMask**: Chrome extension with one-click focus sounds (brown/pink/white noise, nature) that auto-pause when another tab plays audio. Offline, private, synthesized with Web Audio API. Web: https://focusmask.bhaggat.in | GitHub: https://github.com/bhaggat/focus-mask-extension | Chrome Web Store: https://chromewebstore.google.com/detail/focusmask-%E2%80%93-focus-sounds/fbbgelepmidgecbhggehgkldeommhpma?hl=en-GB&authuser=0
+- **LoopTube**: Chrome extension to loop & repeat any YouTube video or A-B section, with per-video localStorage memory, repeat counter, timeline markers, and keyboard shortcuts. Built with React.js, TypeScript, Manifest V3, and Playwright. Web: https://looptube.bhaggat.in | GitHub: https://github.com/bhaggat/looptube-extension
+- **Rewriter AI**: Inline AI browser assistant to rewrite, refine, or summarize text on any webpage using encrypted client-side BYOK keys (OpenAI, Gemini, Claude, Grok, Groq, Mistral, OpenRouter). Web: https://rewriter.bhaggat.in/ | GitHub: https://github.com/bhaggat/rewriter-ai | Chrome Web Store: https://chromewebstore.google.com/detail/rewriter-ai/dfeikdphcfjnkdeolkcnblpdokkcddlm?authuser=0&hl=en-GB
 - **Scheduled Website Opener**: Productivity Chrome extension that automates website launching on customizable daily, weekly, or annual schedules. Web: https://scheduler.bhaggat.in | GitHub: https://github.com/bhaggat/chrome-scheduler | Chrome Web Store: https://chromewebstore.google.com/detail/scheduled-website-opener/peimippheccjbhianpahacphickkbbjl?authuser=0&hl=en-GB
 - **Git Pull Watched**: VS Code extension that automatically runs database migrations and scripts following git pull. VS Code Marketplace: https://marketplace.visualstudio.com/items?itemName=DhruvBhagat.git-pull-watched
 - **React Native SMS Module**: Modern React Native TurboModule for Android to query, filter, and monitor incoming SMS messages. npm: https://www.npmjs.com/package/react-native-sms-module | GitHub: https://github.com/bhaggat/react-native-sms-module
-- **Distinct**: Live Data Intelligence platform for Global Brands with real-time valuation intelligence and AWS Rekognition. Built at Jeavio. Web: https://distinct.so/
+- **Distinct**: Enterprise SOC-II certified Live Data Intelligence platform for Global Brands with real-time valuation intelligence and AWS Rekognition. Built at Jeavio. Web: https://distinct.so/
 
 ## Work Experience
 - **Jeavio Private Limited** (Jan 2025 - Present) - Senior Software Engineer (Remote): Architecting scalable backend systems, AWS Rekognition integration, microservices, and technical leadership.

@@ -1,0 +1,306 @@
+.approach-section {
+  padding: var(--spacing-xl) 0;
+  position: relative;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.pillar-card {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.pillar-card.accent-violet {
+  --pillar-color: #8b7dff;
+  --pillar-bg: rgba(139, 125, 255, 0.12);
+  --pillar-border: rgba(139, 125, 255, 0.32);
+}
+
+.pillar-card.accent-cyan {
+  --pillar-color: #22d3ee;
+  --pillar-bg: rgba(34, 211, 238, 0.12);
+  --pillar-border: rgba(34, 211, 238, 0.32);
+}
+
+.pillar-card.accent-emerald {
+  --pillar-color: #10b981;
+  --pillar-bg: rgba(16, 185, 129, 0.12);
+  --pillar-border: rgba(16, 185, 129, 0.32);
+}
+
+.pillar-card.accent-indigo {
+  --pillar-color: #60a5fa;
+  --pillar-bg: rgba(96, 165, 250, 0.12);
+  --pillar-border: rgba(96, 165, 250, 0.32);
+}
+
+.pillar-card-glow {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, var(--pillar-bg) 0%, transparent 70%);
+  opacity: 0.7;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  background: var(--surface-2);
+  border-color: var(--pillar-border);
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.42),
+    0 0 28px color-mix(in srgb, var(--pillar-color) 14%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.pillar-card:hover .pillar-card-glow {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.pillar-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.pillar-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: var(--pillar-bg);
+  border: 1px solid var(--pillar-border);
+  color: var(--pillar-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pillar-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pillar-color);
+  opacity: 0.9;
+}
+
+.pillar-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.65rem;
+  position: relative;
+  z-index: 1;
+}
+
+.pillar-description {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin-bottom: 1.35rem;
+  position: relative;
+  z-index: 1;
+  text-wrap: pretty;
+}
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+  z-index: 1;
+}
+
+.pillar-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.87rem;
+  color: #cbd5e1;
+}
+
+.pillar-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--pillar-bg);
+  color: var(--pillar-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Workflow Stepper Panel ── */
+.workflow-panel {
+  padding: 1.75rem 2rem;
+  background: linear-gradient(
+    135deg,
+    rgba(14, 18, 27, 0.82) 0%,
+    rgba(18, 22, 36, 0.72) 100%
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.workflow-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.workflow-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.workflow-label svg {
+  color: var(--secondary);
+}
+
+.workflow-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+}
+
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.workflow-step {
+  position: relative;
+}
+
+.workflow-step-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.workflow-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.workflow-step-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.workflow-connector {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(139, 125, 255, 0.45),
+    rgba(34, 211, 238, 0.15)
+  );
+}
+
+.workflow-step-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.workflow-step-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+@media (max-width: 960px) {
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .workflow-connector {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .pillar-card {
+    padding: 1.5rem;
+  }
+
+  .workflow-panel {
+    padding: 1.4rem;
+  }
+
+  .workflow-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
