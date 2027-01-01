@@ -32,7 +32,7 @@ export const myDetails = {
   name: "Dhruv Bhagat",
   title: "Senior Full Stack Developer",
   tagline: "Shipping fast, high-quality & secure apps — amplified by AI.",
-  statusBadge: "AI-Native Engineer · Open to Remote",
+  statusBadge: "Senior Full Stack Engineer · Surat & Remote",
   location: "Surat, Gujarat, India",
   gitLink: "https://github.com/bhaggat",
   linkedinLink: "https://www.linkedin.com/in/bhagatdhruv/",

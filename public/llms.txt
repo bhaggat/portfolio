@@ -1,13 +1,25 @@
-# Dhruv Bhagat — AI-Native Senior Full Stack Developer & Technical Lead
+# Dhruv Bhagat — Website & App Developer in Surat | Senior Full Stack Developer
 
 > Portfolio: https://www.bhaggat.in
+> Website Development (Surat): https://www.bhaggat.in/website-development-surat/
+> Mobile App Development (Surat): https://www.bhaggat.in/app-development-surat/
 > GitHub: https://github.com/bhaggat
 > LinkedIn: https://www.linkedin.com/in/bhagatdhruv/
 > Email: dhruvbhagat98@gmail.com
-> Location: Surat, Gujarat, India (Available for Remote Worldwide)
+> Location: Surat, Gujarat, India (Local Surat Projects & Remote Worldwide)
 
 ## Summary
-AI-native Senior Full Stack Developer and Technical Team Leader with 8+ years of experience shipping fast-paced, high-quality, and secure web, mobile, and cloud applications. Combines AI-assisted engineering workflows and multi-model LLM integrations (OpenAI, Gemini, Claude) with strict TypeScript, automated testing (Vitest, Jest, Playwright), CI/CD automation, and security-first architecture (BYOK client-side encryption, local-first storage, AWS Cognito, 2FA/SSO, SOC-II ready systems).
+AI-native Senior Full Stack Developer and Technical Team Leader based in Surat, Gujarat with 8+ years of experience shipping fast-paced, high-quality, and secure websites, e-commerce stores, Android/iOS mobile apps, and cloud applications. Available directly for website and mobile app orders from businesses and founders in Surat, Gujarat as well as remote senior engineering roles worldwide.
+
+## Surat Website & Mobile App Development Services
+- **Business & E-commerce Websites** (https://www.bhaggat.in/website-development-surat/): Custom React, Next.js & Astro sites, Shopify & Razorpay e-commerce stores, local SEO setup, Core Web Vitals optimization, and custom web portals/admin panels.
+- **Android & iOS Mobile Apps** (https://www.bhaggat.in/app-development-surat/): React Native, Expo & Flutter apps, customer/shopping/booking apps, offline-first B2B sales & field staff apps, Firebase push notifications, payments, and Google Play Store / Apple App Store launch support.
+- **Custom Software & Admin Panels**: Node.js, PostgreSQL & MongoDB backends, CRMs, inventory/order trackers, B2B dealer portals, role-based access, 2FA/SSO, and AWS hosting.
+- **AI Integration & Automation**: OpenAI, Gemini, Claude & AWS Bedrock integrations, smart inquiry workflows, document parsing, and encrypted client-side BYOK handling.
+
+## Surat Service Areas & Industries
+- **Areas**: Vesu, Adajan, Piplod, Athwa, City Light, Varachha, Katargam, Ring Road, Nanpura, Althan, Ghod Dod Road, Dumas Road, Pal, Udhna, and Sachin (Surat, Gujarat, India), plus remote clients across India and worldwide.
+- **Industries**: Textile & saree businesses, diamond & jewellery brands, real estate & builders, clinics & healthcare, restaurants & cafes, retail & D2C e-commerce, startups & SaaS founders, logistics & manufacturing.
 
 ## Engineering Pillars
 - **AI-Accelerated Delivery**: Spec-driven development, AI-assisted coding & review loops, multi-model LLM integrations (OpenAI, Gemini, Claude, AWS Bedrock, Groq, Mistral, OpenRouter).

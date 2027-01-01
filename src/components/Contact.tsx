@@ -35,8 +35,9 @@ const Contact = () => {
             Let&apos;s Build Something Fast &amp; Secure
           </h2>
           <p className="section-subtitle">
-            Open to senior/staff full-stack roles, AI-integrated product
-            engineering, technical leadership, and architecture consulting.
+            Available for website &amp; mobile app development orders in Surat,
+            Gujarat, as well as senior/staff full-stack roles, AI product
+            engineering, and remote consulting.
           </p>
         </div>
 
@@ -190,7 +191,7 @@ const Contact = () => {
             </div>
             <div className="contact-card-status">
               <span className="status-dot" />
-              <span>Remote &amp; Worldwide Roles</span>
+              <span>Surat Projects &amp; Remote Roles</span>
             </div>
           </div>
         </div>

@@ -9,21 +9,23 @@ const Footer = () => {
     <footer className="footer">
       <div className="container footer-content">
         <div className="footer-brand">
-          <a href="#home" className="footer-logo">
+          <a href="/" className="footer-logo">
             Dhruv<span>.</span>
           </a>
           <p className="footer-tagline">
-            AI-native engineering for fast, high-quality, secure applications.
+            Senior Full Stack Developer in Surat, Gujarat — building fast,
+            SEO-ready websites, mobile apps, and secure cloud software.
           </p>
         </div>
 
         <nav className="footer-nav" aria-label="Footer navigation">
-          <a href="#approach">Approach</a>
-          <a href="#skills">Skills</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#education">Education</a>
-          <a href="#contact">Contact</a>
+          <a href="/website-development-surat/">Website Dev · Surat</a>
+          <a href="/app-development-surat/">App Dev · Surat</a>
+          <a href="/#services">Services</a>
+          <a href="/#projects">Projects</a>
+          <a href="/#experience">Experience</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/#contact">Contact</a>
         </nav>
 
         <div className="footer-socials">
@@ -72,7 +74,8 @@ const Footer = () => {
       <div className="container footer-bottom">
         <p>
           Designed &amp; built by{" "}
-          <span className="footer-author">{myDetails.name}</span>
+          <span className="footer-author">{myDetails.name}</span> ·{" "}
+          {myDetails.location}
         </p>
         <p>© {new Date().getFullYear()} All rights reserved.</p>
       </div>
